@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.4.29)  19 FEB 2025 17:10
+This is XeTeX, Version 3.141592653-2.6-0.999996 (TeX Live 2024) (preloaded format=xelatex 2024.4.29)  7 JUN 2026 16:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1083,154 +1083,117 @@ Type  H <return>  for immediate help.
 l.77 
      
 ? 
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 10.00107pt on input line 93.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 7.00075pt on input line 93.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(2)/m/n' will be
-(Font)              scaled to size 5.00053pt on input line 93.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 9.99893pt on input line 93.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 6.99925pt on input line 93.
-LaTeX Font Info:    Font shape `TU/latinmodern-math.otf(3)/m/n' will be
-(Font)              scaled to size 4.99947pt on input line 93.
-
-Underfull \hbox (badness 10000) in paragraph at lines 93--166
-
- []
-
 [1
 
 ]
-Underfull \hbox (badness 10000) in paragraph at lines 172--214
+Underfull \hbox (badness 10000) in paragraph at lines 257--257
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 251--251
+Underfull \hbox (badness 10000) in paragraph at lines 262--262
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 256--256
+Underfull \hbox (badness 10000) in paragraph at lines 267--267
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 261--261
+Underfull \hbox (badness 10000) in paragraph at lines 272--272
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 266--266
+Underfull \hbox (badness 10000) in paragraph at lines 277--277
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 271--271
+Underfull \hbox (badness 10000) in paragraph at lines 281--281
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 275--275
+Underfull \hbox (badness 10000) in paragraph at lines 286--286
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 280--280
+Underfull \hbox (badness 10000) in paragraph at lines 291--291
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 285--285
+Underfull \hbox (badness 10000) in paragraph at lines 296--296
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 290--290
+Underfull \hbox (badness 10000) in paragraph at lines 301--301
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 295--295
+Underfull \hbox (badness 10000) in paragraph at lines 306--306
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 300--300
+Underfull \hbox (badness 10000) in paragraph at lines 311--311
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 305--305
+Underfull \hbox (badness 10000) in paragraph at lines 316--316
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 310--310
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 315--315
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 320--320
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 246--322
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 356--357
-
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 358--376
+Underfull \hbox (badness 10000) in paragraph at lines 321--321
 
  []
 
 [2]
-Underfull \hbox (badness 10000) in paragraph at lines 377--431
+Underfull \hbox (badness 10000) in paragraph at lines 326--326
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 436--480
+Underfull \hbox (badness 10000) in paragraph at lines 362--363
 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 436--480
+Underfull \hbox (badness 10000) in paragraph at lines 442--444
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 442--444
 
  []
 
 [3] [4]
-Overfull \hbox (9.73306pt too wide) in paragraph at lines 487--487
+Overfull \hbox (9.73306pt too wide) in paragraph at lines 493--493
 [][]\TU/HelveticaNeueLight(0)/m/n/10 A general approach for detecting expressed
  mutations in AML cells using single cell RNA-sequencing 
  []
 
 [5] [6]
-Overfull \hbox (0.37073pt too wide) in paragraph at lines 487--487
+Overfull \hbox (0.37073pt too wide) in paragraph at lines 493--493
 \TU/HelveticaNeueLight(2)/m/n/9 Glen Threadgold, Jonathan Wood, Joanna Collins,
  Paul Heath, Guy Griffiths, Sarah Pelan, Darren Grafham,
  []
 
-[7]
-Overfull \hbox (0.69522pt too wide) in paragraph at lines 487--487
+[7] [8]
+Overfull \hbox (0.69522pt too wide) in paragraph at lines 493--493
 []\TU/HelveticaNeueLight(2)/m/n/9 David L Wheeler, Tanya Barrett, Dennis a Bens
 on, Stephen H Bryant, Kathi Canese, Vyacheslav Chetvernin,
  []
 
-[8] [9] [10] [11] (./dmc_cv.aux)
+[9] [10] [11] [12] (./dmc_cv.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-02-20>
@@ -1242,12 +1205,12 @@ Package logreq Info: Writing requests to 'dmc_cv.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 34350 strings out of 474773
- 699637 string characters out of 5757724
- 2004261 words of memory out of 5000000
- 56016 multiletter control sequences out of 15000+600000
- 560046 words of font info for 102 fonts, out of 8000000 for 9000
+ 34330 strings out of 474773
+ 698611 string characters out of 5757724
+ 2001544 words of memory out of 5000000
+ 56006 multiletter control sequences out of 15000+600000
+ 559526 words of font info for 94 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
- 117i,9n,121p,2714b,4919s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 117i,6n,121p,2714b,4915s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on dmc_cv.pdf (11 pages).
+Output written on dmc_cv.pdf (12 pages).

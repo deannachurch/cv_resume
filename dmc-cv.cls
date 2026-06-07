@@ -102,7 +102,7 @@
 \RequirePackage{tikz}
 
 \newcommand{\rolefont}{%
-  \fontsize{14pt}{24pt}\selectfont%
+  \fontsize{12pt}{24pt}\selectfont%
   \thinfont%
   \color{white}%
 }
@@ -180,27 +180,33 @@
 %%%%%%%%%%%%%%%%%%%%
 
 \setlength{\tabcolsep}{0pt}
+% Entries used to be rows of a tabular*, but a tabular* can't break across
+% pages: when the whole table didn't fit in the remaining space, LaTeX moved
+% it as one block to the next page, leaving the section heading orphaned and
+% the rest of the column blank. Laying each entry out as its own paragraph
+% (date, then \hfill, then a fixed-width parbox of content) reproduces the
+% same two-column look but lets LaTeX break the page between entries.
 \newenvironment{entrylist}{%
-  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll}
+  \par
 }{%
-  \end{tabular*}
+  \par
 }
 
 %didn't change this, A4 stuff in friggeri-x
 \renewcommand{\bfseries}{\headingfont\color{headercolor}}
 \newcommand{\entry}[4]{%
-  #1&\parbox[t]{11.8cm}{%
+  \par\noindent#1\hfill\parbox[t]{11.8cm}{%
     \textbf{#2}%
     \hfill%5
     {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
     #4\vspace{\parsep}%
-  }\\}
+  }\par}
 \newcommand{\smallentry}[3]{%
-  #1&\parbox[t]{11.8cm}{%
+  \par\noindent#1\hfill\parbox[t]{11.8cm}{%
     \textbf{#2}%
     \hfill%
     {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
-  }\\}
+  }\par}
 
 %%%%%%%%%%%%%%
 % Side block %

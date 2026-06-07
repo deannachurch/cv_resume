@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1740010235.75134 "/Users/deannachurch/Documents/Documents - Deanna’s MacBook Pro/biography/cv_resume/dmc_cv.tex" "dmc_cv.pdf" "dmc_cv" 1740010235.97327 2
-  "/Users/deannachurch/Documents/Documents - Deanna’s MacBook Pro/biography/cv_resume/dmc_cv.tex" 1740010235.0856 16724 c09444eb25ca630b7b136908bde97858 ""
+["pdflatex"] 1780670992.56623 "/Users/deannachurch/Documents/Documents - Deanna’s MacBook Pro/biography/cv_resume/dmc_cv.tex" "dmc_cv.pdf" "dmc_cv" 1780670992.78903 2
+  "/Users/deannachurch/Documents/Documents - Deanna’s MacBook Pro/biography/cv_resume/dmc_cv.tex" 1780670992.03984 16741 9b47e9ba292977aaa2ca691697049893 ""
   "/usr/local/texlive/2024/texmf-dist/tex/latex/base/article.cls" 1705352648 20144 147463a6a579f4597269ef9565205cfe ""
   "/usr/local/texlive/2024/texmf-dist/tex/latex/base/size10.clo" 1705352648 8448 dbc0dbf4156c0bb9ba01a1c685d3bad0 ""
   "/usr/local/texlive/2024/texmf-dist/tex/latex/fontspec/fontspec.sty" 1707868014 3484 ff877041166391bc5ca8a1e45614784e ""
@@ -14,9 +14,9 @@
   "/usr/local/texlive/2024/texmf-dist/web2c/texmf.cnf" 1708706663 41649 5d6ae549fbbcb850a863f69aa41f3d10 ""
   "/usr/local/texlive/2024/texmf-var/web2c/pdftex/pdflatex.fmt" 1714406011 8221431 46154bc9bd229ee694c1b2f217de57d5 ""
   "/usr/local/texlive/2024/texmf.cnf" 1710266656 577 e590dabc9e28c5b61546e15f63eebcdf ""
-  "dmc-cv.cls" 1667943974.71862 10344 1eafa69e32d8e4cb29a448128efd9b7a ""
-  "dmc_cv.aux" 1740010235.75083 32 3985256e7290058c681f74d7a3565a19 "pdflatex"
-  "dmc_cv.tex" 1740010235.0856 16724 c09444eb25ca630b7b136908bde97858 ""
+  "dmc-cv.cls" 1780670809.56737 10344 1f9a7bfadc1789a683b652625dc78201 ""
+  "dmc_cv.aux" 0 -1 0 "pdflatex"
+  "dmc_cv.tex" 1780670992.03984 16741 9b47e9ba292977aaa2ca691697049893 ""
   (generated)
   "dmc_cv.aux"
   "dmc_cv.log"
