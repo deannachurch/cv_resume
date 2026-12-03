@@ -153,9 +153,48 @@
   \stepcounter{colorCounter}%
 }
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page-1 vs later-page width
+% The geometry margin (below) is the narrow one used from page 2 on. On page 1
+% the main column is pushed right by \asideshift (via \leftskip) to clear the
+% sidebar. Each heading/entry records its page with a zref label; when the
+% previous run put it on page 2+, the indent is switched off from there on.
+% Needs two xelatex runs to settle (the makefile does this).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{zref-abspage,zref-user}
+\newlength{\asideshift}\setlength{\asideshift}{4.6cm} % 6.1cm page-1 margin - 1.5cm later margin
+\newlength{\datewidth}\setlength{\datewidth}{2.69cm}  % date column in entries
+\newif\if@pageonelayout \@pageonelayouttrue
+\newif\if@pagechkmark
+\newcounter{dmcpagechk}
+\AtBeginDocument{\global\leftskip=\asideshift}
+% \@pagecheck goes before a heading/entry (vertical mode). If last run put this
+% item on page 2+, break the page here and switch to full width. Forcing the
+% break keeps the item on page 2 even though it is shorter at full width, so
+% the layout doesn't flip-flop between runs.
+\newcommand{\@pagecheck}{%
+  \if@pageonelayout
+    \stepcounter{dmcpagechk}%
+    \ifnum\zref@extractdefault{dmcpage\thedmcpagechk}{abspage}{1}>1
+      \par\newpage
+      \global\@pageonelayoutfalse
+      \global\leftskip=\z@
+    \fi
+    \global\@pagechkmarktrue
+  \fi}
+% \@pagemark goes inside the item's paragraph so the label gets its real page.
+\newcommand{\@pagemark}{%
+  \if@pagechkmark
+    \zlabel{dmcpage\thedmcpagechk}%
+    \global\@pagechkmarkfalse
+  \fi}
+% Width of an entry's content box: line width minus date column (minus indent on page 1)
+\newcommand{\@entrywidth}{\dimexpr\hsize-\leftskip-\datewidth\relax}
+
 \renewcommand{\section}[1]{
-  \par\vspace{\parskip}
+  \par\@pagecheck\vspace{\parskip}
   {%
+    \leavevmode\@pagemark
     \LARGE\headingfont\color{headercolor}%
     \@sectioncolor #1%
   }
@@ -164,13 +203,13 @@
 
 \renewcommand{\subsection}[1]{
   \par\vspace{.5\parskip}%
-  {\Large\headingfont\color{headercolor} #1}
+  {\@pagecheck\leavevmode\@pagemark\Large\headingfont\color{headercolor} #1}
   \par\vspace{.25\parskip}%
 }
 
 \renewcommand{\subsubsection}[2]{
   \par\vspace{.5\parskip}%
-  {\Large\headingfont\color{headercolor} #2}
+  {\@pagecheck\leavevmode\@pagemark\Large\headingfont\color{headercolor} #2}
   \par\vspace{.25\parskip}%
 }
 
@@ -197,14 +236,14 @@
 %didn't change this, A4 stuff in friggeri-x
 \renewcommand{\bfseries}{\headingfont\color{headercolor}}
 \newcommand{\entry}[4]{%
-  \par\noindent#1\hfill\parbox[t]{11.8cm}{%
+  \par\@pagecheck\noindent\@pagemark#1\hfill\parbox[t]{\@entrywidth}{%
     \textbf{#2}%
     \hfill%5
     {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
     #4\vspace{\parsep}%
   }\par}
 \newcommand{\smallentry}[3]{%
-  \par\noindent#1\hfill\parbox[t]{11.8cm}{%
+  \par\@pagecheck\noindent\@pagemark#1\hfill\parbox[t]{\@entrywidth}{%
     \textbf{#2}%
     \hfill%
     {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
@@ -411,7 +450,7 @@
 % Other tweaks %
 %%%%%%%%%%%%%%%%
 
-\RequirePackage[left=6.1cm,top=2cm,right=1.0cm,bottom=2.5cm,nohead,nofoot]{geometry}
+\RequirePackage[left=1.5cm,top=2cm,right=1.0cm,bottom=2.5cm,nohead,nofoot]{geometry}
 \usepackage[]{}
 \RequirePackage{hyperref}
 %\hypersetup{

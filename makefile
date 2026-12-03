@@ -11,6 +11,7 @@ resume: $(RES_NAME).pdf
 
 $(RES_NAME).pdf: $(RES_NAME).tex dmc-cv.cls
 	$(XELATEX) $(RES_NAME)
+	$(XELATEX) $(RES_NAME)
 
 # `make cv` builds the CV (needs biber for the bibliography)
 cv: $(CV_NAME).pdf
