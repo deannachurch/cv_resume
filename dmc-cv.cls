@@ -511,6 +511,15 @@
   \end{tikzpicture}}%
 }
 
+% Add ORCID iD logo (green circle, white "iD")
+\definecolor{orgreen}{HTML}{A6CE39}
+\newcommand*{\orlogo}{%
+  \raisebox{-0.1em}{\begin{tikzpicture}[x=1em,y=1em]
+    \fill[orgreen] (0.5,0.5) circle (0.5);
+    \node[white,font=\bfseries\fontsize{6pt}{6pt}\selectfont,inner sep=0] at (0.5,0.48) {\textcolor{white}{iD}};
+  \end{tikzpicture}}%
+}
+
 % Add linkedin logo
 \newcommand*{\llogo}{%
   \textcolor{lblue}{\includegraphics[height=1em]{resources/linkedin_logo}}%
