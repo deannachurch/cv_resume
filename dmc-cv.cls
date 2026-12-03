@@ -33,6 +33,7 @@
 \definecolor{tblue}{HTML}{55ACEE}
 \definecolor{lblue}{HTML}{0077B5}
 \definecolor{ghblue}{HTML}{A6B8D4}
+\definecolor{bskyblue}{HTML}{1185FE}
 
 %\ifdefined\@cv@print
 %  \colorlet{green}{gray}
@@ -100,6 +101,7 @@
 %%%%%%%%%%
 
 \RequirePackage{tikz}
+\usetikzlibrary{svg.path}
 
 \newcommand{\rolefont}{%
   \fontsize{12pt}{24pt}\selectfont%
@@ -151,9 +153,48 @@
   \stepcounter{colorCounter}%
 }
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Page-1 vs later-page width
+% The geometry margin (below) is the narrow one used from page 2 on. On page 1
+% the main column is pushed right by \asideshift (via \leftskip) to clear the
+% sidebar. Each heading/entry records its page with a zref label; when the
+% previous run put it on page 2+, the indent is switched off from there on.
+% Needs two xelatex runs to settle (the makefile does this).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\RequirePackage{zref-abspage,zref-user}
+\newlength{\asideshift}\setlength{\asideshift}{4.6cm} % 6.1cm page-1 margin - 1.5cm later margin
+\newlength{\datewidth}\setlength{\datewidth}{2.69cm}  % date column in entries
+\newif\if@pageonelayout \@pageonelayouttrue
+\newif\if@pagechkmark
+\newcounter{dmcpagechk}
+\AtBeginDocument{\global\leftskip=\asideshift}
+% \@pagecheck goes before a heading/entry (vertical mode). If last run put this
+% item on page 2+, break the page here and switch to full width. Forcing the
+% break keeps the item on page 2 even though it is shorter at full width, so
+% the layout doesn't flip-flop between runs.
+\newcommand{\@pagecheck}{%
+  \if@pageonelayout
+    \stepcounter{dmcpagechk}%
+    \ifnum\zref@extractdefault{dmcpage\thedmcpagechk}{abspage}{1}>1
+      \par\newpage
+      \global\@pageonelayoutfalse
+      \global\leftskip=\z@
+    \fi
+    \global\@pagechkmarktrue
+  \fi}
+% \@pagemark goes inside the item's paragraph so the label gets its real page.
+\newcommand{\@pagemark}{%
+  \if@pagechkmark
+    \zlabel{dmcpage\thedmcpagechk}%
+    \global\@pagechkmarkfalse
+  \fi}
+% Width of an entry's content box: line width minus date column (minus indent on page 1)
+\newcommand{\@entrywidth}{\dimexpr\hsize-\leftskip-\datewidth\relax}
+
 \renewcommand{\section}[1]{
-  \par\vspace{\parskip}
+  \par\@pagecheck\vspace{\parskip}
   {%
+    \leavevmode\@pagemark
     \LARGE\headingfont\color{headercolor}%
     \@sectioncolor #1%
   }
@@ -162,13 +203,13 @@
 
 \renewcommand{\subsection}[1]{
   \par\vspace{.5\parskip}%
-  {\Large\headingfont\color{headercolor} #1}
+  {\@pagecheck\leavevmode\@pagemark\Large\headingfont\color{headercolor} #1}
   \par\vspace{.25\parskip}%
 }
 
 \renewcommand{\subsubsection}[2]{
   \par\vspace{.5\parskip}%
-  {\Large\headingfont\color{headercolor} #2}
+  {\@pagecheck\leavevmode\@pagemark\Large\headingfont\color{headercolor} #2}
   \par\vspace{.25\parskip}%
 }
 
@@ -192,17 +233,23 @@
   \par
 }
 
+% CV vs resume switches for the shared files in sections/.
+% dmc_cv.tex sets \cvmodetrue; the resume leaves it false.
+\newif\ifcvmode
+\newcommand{\cvonly}[1]{\ifcvmode#1\fi}
+\newcommand{\resumeonly}[1]{\ifcvmode\else#1\fi}
+
 %didn't change this, A4 stuff in friggeri-x
 \renewcommand{\bfseries}{\headingfont\color{headercolor}}
 \newcommand{\entry}[4]{%
-  \par\noindent#1\hfill\parbox[t]{11.8cm}{%
+  \par\@pagecheck\noindent\@pagemark#1\hfill\parbox[t]{\@entrywidth}{%
     \textbf{#2}%
     \hfill%5
     {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
     #4\vspace{\parsep}%
   }\par}
 \newcommand{\smallentry}[3]{%
-  \par\noindent#1\hfill\parbox[t]{11.8cm}{%
+  \par\@pagecheck\noindent\@pagemark#1\hfill\parbox[t]{\@entrywidth}{%
     \textbf{#2}%
     \hfill%
     {\footnotesize\addfontfeature{Color=lightgray} #3}\\%
@@ -409,7 +456,7 @@
 % Other tweaks %
 %%%%%%%%%%%%%%%%
 
-\RequirePackage[left=6.1cm,top=2cm,right=1.0cm,bottom=2.5cm,nohead,nofoot]{geometry}
+\RequirePackage[left=1.5cm,top=2cm,right=1.0cm,bottom=2.5cm,nohead,nofoot]{geometry}
 \usepackage[]{}
 \RequirePackage{hyperref}
 %\hypersetup{
@@ -430,6 +477,7 @@
 
 % Newcommands for glyph printing
 \RequirePackage{graphicx}
+\RequirePackage{marvosym} % \Mobilefone, \Letter, etc.
 
 % Add a Google-style pin
 \newcommand*{\pin}{%
@@ -444,6 +492,32 @@
 % Add twitter logo
 \newcommand*{\tlogo}{%
   \textcolor{tblue}{\includegraphics[height=1em]{resources/twitter_logo}}%
+}
+
+% Add bluesky logo (butterfly drawn with TikZ; no image file needed)
+\newcommand*{\blogo}{%
+  \raisebox{-0.1em}{\begin{tikzpicture}[scale=0.017,yscale=-1]
+    \fill[bskyblue] svg {m135.72 44.03c66.496 49.921 138.02 151.14 164.28 205.46 26.262-54.316 97.782-155.54 164.28-205.46 47.98-36.021 125.72-63.892 125.72 24.795 0 17.712-10.155 148.79-16.111 170.07-20.703 73.984-96.144 92.854-163.25 81.433 117.3 19.964 147.14 86.092 82.697 152.22-122.39 125.59-175.91-31.511-189.63-71.766-2.514-7.3797-3.6904-10.832-3.7077-7.8964-0.0174-2.9357-1.1937 0.51669-3.7077 7.8964-13.714 40.255-67.233 197.36-189.63 71.766-64.444-66.128-34.605-132.26 82.697-152.22-67.108 11.421-142.55-7.4491-163.25-81.433-5.9562-21.282-16.111-152.36-16.111-170.07 0-88.687 77.742-60.816 125.72-24.795z};
+  \end{tikzpicture}}%
+}
+
+% Add scholar logo (generic mortarboard drawn with TikZ)
+\definecolor{scblue}{HTML}{4285F4}
+\newcommand*{\sclogo}{%
+  \raisebox{-0.1em}{\begin{tikzpicture}[x=1em,y=1em]
+    \fill[scblue] (0,0.62) -- (0.5,0.88) -- (1,0.62) -- (0.5,0.36) -- cycle;
+    \fill[scblue] (0.22,0.48) -- (0.22,0.2) to[bend right=30] (0.78,0.2) -- (0.78,0.48) -- (0.5,0.34) -- cycle;
+    \draw[scblue,line width=0.06em] (0.9,0.6) -- (0.9,0.28);
+  \end{tikzpicture}}%
+}
+
+% Add ORCID iD logo (green circle, white "iD")
+\definecolor{orgreen}{HTML}{A6CE39}
+\newcommand*{\orlogo}{%
+  \raisebox{-0.1em}{\begin{tikzpicture}[x=1em,y=1em]
+    \fill[orgreen] (0.5,0.5) circle (0.5);
+    \node[white,font=\bfseries\fontsize{6pt}{6pt}\selectfont,inner sep=0] at (0.5,0.48) {\textcolor{white}{iD}};
+  \end{tikzpicture}}%
 }
 
 % Add linkedin logo
