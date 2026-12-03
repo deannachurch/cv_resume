@@ -8,12 +8,12 @@
 - [x] Build both, check pages, commit
 
 ## Phase B: content
-- [ ] Focus statement rewrite
-- [ ] Experience: consulting, GI, Alta, NCBI detail
-- [ ] Sidebar: expertise replaces soft skills; drop street address
-- [ ] CV order: experience, advisory boards, memberships, education, awards, talks, teaching, pubs
-- [ ] HPRC ended 2026; resume service paragraph
-- [ ] Build both, check pages, commit
+- [x] Focus statement rewrite
+- [x] Experience: consulting, GI, Alta, NCBI detail
+- [x] Sidebar: expertise replaces soft skills; drop street address
+- [x] CV order: experience, advisory boards, memberships, education, awards, talks, teaching, pubs
+- [x] HPRC ended 2026; resume service paragraph
+- [x] Build both, check pages, commit
 
 ## Open questions (for user)
 - UVA degree name (BA?), Springboard credential/capstone
