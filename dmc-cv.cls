@@ -432,6 +432,7 @@
 
 % Newcommands for glyph printing
 \RequirePackage{graphicx}
+\RequirePackage{marvosym} % \Mobilefone, \Letter, etc.
 
 % Add a Google-style pin
 \newcommand*{\pin}{%

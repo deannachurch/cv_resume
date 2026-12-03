@@ -4,8 +4,8 @@ XELATEX  = xelatex -interaction=nonstopmode -halt-on-error
 
 .PHONY: all resume cv clean
 
-# `make` builds the resume
-all: resume
+# `make` builds the resume and the CV
+all: resume cv
 
 resume: $(RES_NAME).pdf
 
