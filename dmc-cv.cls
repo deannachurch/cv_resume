@@ -501,6 +501,16 @@
   \end{tikzpicture}}%
 }
 
+% Add scholar logo (generic mortarboard drawn with TikZ)
+\definecolor{scblue}{HTML}{4285F4}
+\newcommand*{\sclogo}{%
+  \raisebox{-0.1em}{\begin{tikzpicture}[x=1em,y=1em]
+    \fill[scblue] (0,0.62) -- (0.5,0.88) -- (1,0.62) -- (0.5,0.36) -- cycle;
+    \fill[scblue] (0.22,0.48) -- (0.22,0.2) to[bend right=30] (0.78,0.2) -- (0.78,0.48) -- (0.5,0.34) -- cycle;
+    \draw[scblue,line width=0.06em] (0.9,0.6) -- (0.9,0.28);
+  \end{tikzpicture}}%
+}
+
 % Add linkedin logo
 \newcommand*{\llogo}{%
   \textcolor{lblue}{\includegraphics[height=1em]{resources/linkedin_logo}}%
