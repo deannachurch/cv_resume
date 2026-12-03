@@ -9,14 +9,14 @@ all: resume cv
 
 resume: $(RES_NAME).pdf
 
-$(RES_NAME).pdf: $(RES_NAME).tex dmc-cv.cls
+$(RES_NAME).pdf: $(RES_NAME).tex dmc-cv.cls $(wildcard sections/*.tex)
 	$(XELATEX) $(RES_NAME)
 	$(XELATEX) $(RES_NAME)
 
 # `make cv` builds the CV (needs biber for the bibliography)
 cv: $(CV_NAME).pdf
 
-$(CV_NAME).pdf: $(CV_NAME).tex dmc-cv.cls dmc_bibliography.bib
+$(CV_NAME).pdf: $(CV_NAME).tex dmc-cv.cls dmc_bibliography.bib $(wildcard sections/*.tex)
 	$(XELATEX) $(CV_NAME)
 	biber $(CV_NAME)
 	$(XELATEX) $(CV_NAME)

@@ -233,6 +233,12 @@
   \par
 }
 
+% CV vs resume switches for the shared files in sections/.
+% dmc_cv.tex sets \cvmodetrue; the resume leaves it false.
+\newif\ifcvmode
+\newcommand{\cvonly}[1]{\ifcvmode#1\fi}
+\newcommand{\resumeonly}[1]{\ifcvmode\else#1\fi}
+
 %didn't change this, A4 stuff in friggeri-x
 \renewcommand{\bfseries}{\headingfont\color{headercolor}}
 \newcommand{\entry}[4]{%
