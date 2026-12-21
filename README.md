@@ -4,10 +4,13 @@ Four PDFs built from one style:
 
 | Source | Output (in `build/`) | Limit |
 |---|---|---|
-| `resume.tex` | `Church_Deanna_Resume.pdf` | 3 pages, selected publications |
+| `resume.tex` | `Church_Deanna_Resume.pdf` | 5 pages, selected publications |
 | `cv.tex` | `Church_Deanna_CV.pdf` | none, all publications |
 | `bio.tex` | `Church_Deanna_ExecutiveBio.pdf` | 1 page |
 | `board.tex` | `Church_Deanna_BoardValueProposition.pdf` | 5 pages |
+
+All US Letter. (The Hagins originals were US Legal with very small margins,
+so page counts are higher here; readability came first.)
 
 The Friggeri-style CV this repo used to hold is in `archive/friggeri/` and in
 git history.
@@ -20,17 +23,26 @@ needs to be installed on the Mac.
 ```bash
 make            # all four PDFs
 make resume     # one of: resume cv bio board
-make check      # build, then test: page limits, fonts embedded,
+make check      # build, then test: spelling, page limits, fonts embedded,
                 # overfull boxes, text vs source; page images in build/pages/
+make mockups    # style test page (mockups/page1.tex) for trying style changes
 make clean      # remove intermediates, keep PDFs
 make distclean  # remove build/
 ```
 
-`make check` uses the `cvbuild` conda env (poppler). To recreate it:
+`make check` uses the `cvbuild` conda env (poppler, hunspell). To recreate it:
 
 ```bash
-conda create -n cvbuild -c conda-forge poppler -y
+conda create -n cvbuild -c conda-forge poppler hunspell hunspell-en -y
 ```
+
+The text-vs-source test reads the Hagins files from `../Hagins_updates/`.
+If the repo is somewhere else, point to them:
+`HAGINS_DIR=/path/to/Hagins_updates make check`.
+
+**Spelling.** `make check` spell-checks `content/*.tex` and `facts.tex`. A
+correct word it doesn't know (a name, an acronym) goes in `tools/words.txt`,
+one per line.
 
 ## Where things live
 
@@ -40,8 +52,11 @@ conda create -n cvbuild -c conda-forge poppler -y
 | `content/` | The text of each section |
 | `style/` | Fonts, colors, header, headings, spacing (shared by all four) |
 | `dmc_bibliography.bib` | All publications |
-| `tools/check.sh` | Page limits and tests |
+| `tools/check.sh` | Page limits, fonts, overfull boxes, page images |
+| `tools/compare_text.py` | Text vs Hagins source; approved differences |
+| `tools/spellcheck.sh`, `tools/words.txt` | Spelling and known words |
 | `CHANGES.md` | Every place the PDFs differ from the Hagins source files |
+| `CLAUDE.md` | Style and wording rules for future updates |
 
 ## Publications
 
@@ -69,4 +84,8 @@ Your name is bolded automatically in the CV.
 
 The wording came from the Hagins documents (`../Hagins_updates/`) and is
 final. If you change text, change it in `content/` and note why in
-`CHANGES.md`, so the documents stay consistent with each other.
+`CHANGES.md`, so the documents stay consistent with each other. Then add the
+change to `tools/compare_text.py` (otherwise `make check` reports it).
+
+Text that only the full CV shows goes inside `\cvonly{...}` in the shared
+`content/` files. See `CLAUDE.md` for the other markup commands.

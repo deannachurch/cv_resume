@@ -45,6 +45,7 @@ $(OUT)/mockups/%.pdf: mockups/%.tex $(SHARED)
 	latexmk -lualatex -interaction=nonstopmode -halt-on-error -g -outdir=$(OUT)/mockups $< > /dev/null
 
 check: all
+	conda run -n cvbuild bash tools/spellcheck.sh
 	conda run -n cvbuild bash tools/check.sh $(OUT)
 
 clean:

@@ -65,6 +65,21 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 - [x] compare_text for both; make check passes for all four
 - [x] make: parallel builds; CV waits for resume (biber can't overlap)
 ## Phase 5: verification, CHANGES.md, style rules in CLAUDE.md
+- [x] E2E: fresh clone -> make distclean; make check: all pass
+- [x] Spelling: hunspell over all PDFs; Hagins/old-CV text clean; .bib
+      glitches listed for user; tools/spellcheck.sh added to make check
+      (mutation-tested)
+- [x] CLAUDE.md (repo) with style/wording/markup rules; pointer in ../CLAUDE.md
+- [x] README final; CHANGES.md complete
+- [ ] User: .bib title/name glitches (see review)
+- [ ] User: push branch / merge to main
+
+## Review (2026-12-21)
+- Resume 5 pp, CV 11 pp, bio 1 p, board VP 4 pp; US Letter, 10.5/13.5 pt.
+- make check: spelling, page limits, fonts embedded, no overfull boxes,
+  text = Hagins source except CHANGES.md items, all 80 pubs, numbering.
+- Surprises: Hagins files were US Legal (page caps rethought); pdftotext
+  reading order forced org|location layout; biber can't run in parallel.
 
 ## Tests
 - Unit: page limits, fonts embedded, no overfull boxes (tools/check.sh)
