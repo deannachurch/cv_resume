@@ -9,20 +9,28 @@ import sys
 
 
 def clean(text, resume_keys):
-    out, skipping, depth = [], False, 0
+    def quotes(s):
+        return s.count('"') - s.count('\\"')
+
+    out, mode, depth = [], None, 0  # mode: None, "quote" or "brace"
     for line in text.splitlines(keepends=True):
-        if not skipping and re.match(r"\s*keywords\s*=", line):
-            value = line.split("=", 1)[1]
+        if mode is None and re.match(r"\s*keywords\s*=", line):
+            value = line.split("=", 1)[1].strip()
             # value is "..." or {...}; may span lines
-            quotes = value.count('"') - value.count('\\"')
-            depth = value.count("{") - value.count("}")
-            skipping = (quotes % 2 == 1) or depth > 0
+            if value.startswith('"'):
+                mode = "quote" if quotes(value) % 2 == 1 else None
+            elif value.startswith("{"):
+                depth = value.count("{") - value.count("}")
+                mode = "brace" if depth > 0 else None
             continue
-        if skipping:
-            quotes = line.count('"') - line.count('\\"')
+        if mode == "quote":
+            if quotes(line) % 2 == 1:
+                mode = None
+            continue
+        if mode == "brace":
             depth += line.count("{") - line.count("}")
-            if quotes % 2 == 1 or depth <= 0:
-                skipping = False
+            if depth <= 0:
+                mode = None
             continue
         out.append(line)
         m = re.match(r"@\w+\{([^,]+),", line)
