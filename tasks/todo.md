@@ -7,7 +7,7 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 ## Decisions
 - Ridgeline fonts/colors, no logos: Archivo headings, Public Sans body,
   Charcoal text, Iron secondary, Ash rules, accent Amethyst
-- Layout "classic" (chosen 2026-12-21); side margins 0.75in
+- Layout "classic" (chosen 2026-12-21); side margins 0.75in; 10.5/13.5pt
 - Full Hagins text, no trimming; readability over page count
   (Hagins = US Legal, 0.33in margins). Resume cap 5 letter pages.
 - Tagline in Title Case Archivo Medium (spaced caps too wide for one line)
@@ -42,9 +42,14 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 - [x] Margins 0.75in; tagline one line; competencies no wrap
 
 ## Phase 2: resume
-- [ ] content/ from Hagins resume; resume.tex
-- [ ] tools/compare_text.py (PDF text vs source)
-- [ ] make check passes; review page images
+- [x] content/ from Hagins resume; resume.tex; style/dmcbib.sty
+- [x] tools/compare_text.py (PDF text vs source; mutation-tested:
+      changed/dropped/added/moved text all fail)
+- [x] make check passes (5 pp, fonts embedded, no overfull, text ok)
+- [x] Page images reviewed; fixes: orphans, stranded headings, org|location
+      line (reading order), 13.5pt leading, tighter list spacing
+- [x] CHANGES.md started
+- [ ] User decision: pub titles sentence case (.bib) vs Title Case (Hagins)
 
 ## Phase 3: full CV
 ## Phase 4: bio + board VP

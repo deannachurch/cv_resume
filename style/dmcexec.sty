@@ -46,16 +46,17 @@
   UprightFont=*-Medium, ItalicFont=*-MediumItalic]
 \RequirePackage[expansion=false]{microtype}
 
-% Body 10.5 pt on 14 pt
-\renewcommand\normalsize{\fontsize{10.5}{14}\selectfont
+% Body 10.5 pt on 13.5 pt
+\renewcommand\normalsize{\fontsize{10.5}{13.5}\selectfont
   \abovedisplayskip 8pt \belowdisplayskip 8pt}
 \renewcommand\small{\fontsize{9.5}{12}\selectfont}
 \renewcommand\footnotesize{\fontsize{9}{11}\selectfont}
 \normalsize
 \color{charcoal}
 \AtBeginDocument{\color{charcoal}\RaggedRight}
-\setlength{\parskip}{6pt}
+\setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{2em}
+\widowpenalty=10000 \clubpenalty=10000
 % Ragged right with few hyphens; generous stretch so lines never overrun
 \setlength{\RaggedRightRightskip}{0pt plus 4em}
 \hyphenpenalty=2000 \exhyphenpenalty=2000
@@ -80,7 +81,7 @@
 % ---- Lists -------------------------------------------------------------
 \newcommand{\dmcbullet}{\textcolor{accent}{\rule[0.22em]{0.32em}{0.32em}}}
 \setlist[itemize]{label=\dmcbullet, leftmargin=1.1em, labelsep=0.55em,
-  topsep=3pt, itemsep=2pt, parsep=0pt}
+  topsep=2pt, itemsep=1.5pt, parsep=0pt}
 
 % ---- Contact line ------------------------------------------------------
 \newcommand{\dmcsep}{\hspace{0.6em}\textcolor{ash}{|}\hspace{0.6em}}
@@ -111,15 +112,27 @@
   \vspace{4pt}\dmctagline\vspace{3pt}\contactline\vspace{6pt}}
 \titleformat{\section}
   {\headfont\fontsize{10.5}{13}\selectfont\color{accent}}
-  {}{0pt}{\spacedcaps[10]}
+  {}{0pt}{\spacedcaps[6]}
   [\vspace{3pt}{\color{ash}\titlerule[0.6pt]}]
-\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+% Never strand a heading at the foot of a page
+\RequirePackage{needspace}
+\RequirePackage{etoolbox}
+\pretocmd{\section}{\Needspace{5\baselineskip}}{}{}
+% Title + dates on one line; organization | location below, left-aligned,
+% so extracted text always reads in source order. If the organization is
+% long, the location goes on the next line without the separator.
+\newlength{\dmc@orgline}
 \newcommand{\role}[4]{%
   \par\addvspace{8pt}%
-  {\headfont\fontsize{11}{14}\selectfont #1}\hfill{\color{iron}#2}\par
+  \noindent{\headfont\fontsize{11}{14}\selectfont #1}\hfill{\color{iron}#2}\par
   \nopagebreak\vspace{-4pt}%
-  {\color{iron}\itshape #3}\hfill{\color{iron}#4}\par\nopagebreak}
-
+  \settowidth{\dmc@orgline}{{\itshape #3}\dmcsep #4}%
+  \noindent{\color{iron}\ifdim\dmc@orgline>\linewidth
+      {\itshape #3}\\#4%
+    \else
+      {\itshape #3}\dmcsep #4%
+    \fi}\par\nopagebreak}
 
 \newcommand{\doctitle}[1]{%
   \par\vspace{10pt}{\headfont\fontsize{14}{17}\selectfont\color{accent}#1\par}\vspace{4pt}}

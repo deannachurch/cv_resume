@@ -8,7 +8,8 @@ export TEXINPUTS := ./style//:
 
 # source .tex -> output name
 DOCS := resume:Resume cv:CV bio:ExecutiveBio board:BoardValueProposition
-PDFS := $(foreach d,$(DOCS),$(OUT)/$(PREFIX)$(word 2,$(subst :, ,$(d))).pdf)
+# (only documents whose .tex exists, so the set can grow phase by phase)
+PDFS := $(foreach d,$(DOCS),$(if $(wildcard $(word 1,$(subst :, ,$(d))).tex),$(OUT)/$(PREFIX)$(word 2,$(subst :, ,$(d))).pdf))
 
 SHARED := facts.tex $(wildcard style/*) $(wildcard content/*.tex)
 

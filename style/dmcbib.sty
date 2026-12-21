@@ -1,0 +1,37 @@
+% dmcbib.sty: publications from dmc_bibliography.bib
+% Options:
+%   selected   resume format: only keywords={resume}, "Title — Journal (Year)."
+%              (use \selectedpubs)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{dmcbib}[2026/12/21 publications for executive materials]
+\newif\ifdmc@selected
+\DeclareOption{selected}{\dmc@selectedtrue}
+\ProcessOptions\relax
+
+\RequirePackage[backend=biber,style=numeric,sorting=ydnt,
+  maxbibnames=99,giveninits=true,uniquename=false]{biblatex}
+\addbibresource{dmc_bibliography.bib}
+\setlength{\bibitemsep}{0pt}
+\setlength{\bibparsep}{0pt}
+
+% Full journal names for display (the .bib keeps Paperpile abbreviations)
+\DeclareSourcemap{\maps[datatype=bibtex]{
+  \map{\step[fieldsource=journal,match=\regexp{\ANat\.\sCommun\.\Z},replace={Nature Communications}]}
+  \map{\step[fieldsource=journal,match=\regexp{\AGenome\sRes\.\Z},replace={Genome Research}]}
+  \map{\step[fieldsource=journal,match=\regexp{\APLoS\sBiol\.\Z},replace={PLoS Biology}]}
+}}
+
+% ---- Selected (resume): Title — Journal (Year). --------------------------
+\ifdmc@selected
+  \defbibenvironment{selected}{\begin{itemize}}{\end{itemize}}{\item}
+  \DeclareFieldFormat*{title}{#1}
+  \DeclareFieldFormat*{journaltitle}{#1}
+  \DeclareBibliographyDriver{article}{%
+    \printfield{title}\addspace\textemdash\addspace
+    \printfield{journaltitle}\addspace\mkbibparens{\printfield{year}}\adddot}
+  \newcommand{\selectedpubs}{%
+    \nocite{*}%
+    \printbibliography[keyword=resume,env=selected,heading=none]}
+\fi
+
+\endinput

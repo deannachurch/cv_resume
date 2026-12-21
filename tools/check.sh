@@ -36,7 +36,7 @@ for pdf in "$OUT"/Church_Deanna_*.pdf; do
     echo "FAIL $name: overfull boxes:"; grep "Overfull" "$log"; fail=1
   else echo "ok   $name: no overfull boxes"; fi
 
-  pdftotext -layout "$pdf" "$OUT/text/$name.txt"
+  pdftotext "$pdf" "$OUT/text/$name.txt"
   pdftoppm -r 80 -png "$pdf" "$OUT/pages/$name"
 done
 
