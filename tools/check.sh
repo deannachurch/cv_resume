@@ -5,10 +5,10 @@ set -u
 OUT=${1:-build}
 fail=0
 
-# max pages per document (never more than the Hagins originals; 0 = no limit)
+# max pages per document (US Letter; Hagins originals were US Legal; 0 = no limit)
 limit() {
   case "$1" in
-    *_Resume.pdf) echo 3 ;;
+    *_Resume.pdf) echo 5 ;;
     *_ExecutiveBio.pdf) echo 1 ;;
     *_BoardValueProposition.pdf) echo 5 ;;
     *) echo 0 ;;

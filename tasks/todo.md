@@ -1,12 +1,16 @@
 # Executive materials (branch deanna-claude/exec-materials)
 
-Four PDFs from one style: resume (≤3 pp), full CV, executive bio (1 p),
+Four PDFs from one style: resume (≤5 letter pp), full CV, executive bio (1 p),
 board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 (final; only approved changes, logged in `CHANGES.md`).
 
 ## Decisions
 - Ridgeline fonts/colors, no logos: Archivo headings, Public Sans body,
-  Charcoal text, Iron secondary, Ash rules, one accent (Amethyst or Aubergine)
+  Charcoal text, Iron secondary, Ash rules, accent Amethyst
+- Layout "classic" (chosen 2026-12-21); side margins 0.75in
+- Full Hagins text, no trimming; readability over page count
+  (Hagins = US Legal, 0.33in margins). Resume cap 5 letter pages.
+- Tagline in Title Case Archivo Medium (spaced caps too wide for one line)
 - Name "Deanna M. Church, PhD" everywhere; quiet contact line on all docs;
   tagline on resume + CV only; titles on bio and board VP only
 - Footer on resume/CV: "Deanna M. Church — p. X of Y"; none on 1-pagers
@@ -32,11 +36,10 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 ## Phase 1: style + mockups (STOP for choice)
 - [x] style/dmcexec.sty: fonts, colors, page, header, headings, entries
 - [x] Mockups of resume p.1: (a) classic (b) modern (c) margin-label
-- [x] Amethyst vs Aubergine shown (build/mockups/ALL_MOCKUPS_page1.pdf)
-- [ ] BLOCKER: Hagins docs are US Legal (8.5x14, 0.33in margins, 11pt Times).
-      Full resume text = ~5.5 letter pp at 10.5pt; 3-page cap unreachable
-      without trimming. User to decide.
-- [ ] User picks variant + accent
+- [x] Amethyst vs Aubergine shown 
+- [x] Page-size issue: Hagins = US Legal; user chose readability, no trimming
+- [x] User picked classic + Amethyst; other variants removed (in git history)
+- [x] Margins 0.75in; tagline one line; competencies no wrap
 
 ## Phase 2: resume
 - [ ] content/ from Hagins resume; resume.tex
