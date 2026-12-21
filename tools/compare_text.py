@@ -18,7 +18,9 @@ import re
 import subprocess
 import sys
 
-HAGINS = os.path.join(os.path.dirname(__file__), "..", "..", "Hagins_updates")
+# Source documents: $HAGINS_DIR, else ../Hagins_updates next to the repo
+HAGINS = os.environ.get("HAGINS_DIR") or os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "Hagins_updates")
 
 # Approved wording changes, applied to the source before comparing (CHANGES.md)
 SUBSTITUTIONS = [
