@@ -58,9 +58,12 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 - [x] compare_text: CV text vs source + approved additions; all 80 .bib
       titles present; articles numbered 75..1
 - [x] make check passes (CV 11 pp); page images reviewed
-- [ ] User: bib data issues (lowercase "a" initials x7; "Church, M" in
-      Altshuler2009-ph; Riggs2012 number field "November")
+- [x] Bib data fixes approved + applied (lowercase A initials, Church D M in
+      Altshuler2009-ph, Riggs2012 volume/number)
 ## Phase 4: bio + board VP
+- [x] bio.tex (1 p; bio-only tighter margins), board.tex (4 pp, footer)
+- [x] compare_text for both; make check passes for all four
+- [x] make: parallel builds; CV waits for resume (biber can't overlap)
 ## Phase 5: verification, CHANGES.md, style rules in CLAUDE.md
 
 ## Tests

@@ -76,7 +76,11 @@
   \fancyhf{}%
   \renewcommand{\headrulewidth}{0pt}%
   \fancyfoot[C]{\footnotesize\color{iron}\myshortname\ \textemdash\ p.\,\thepage\ of \pageref*{LastPage}}}
-\ifdmc@footer \pagestyle{dmc}\else\pagestyle{empty}\fi
+\ifdmc@footer \pagestyle{dmc}\else
+  \pagestyle{empty}
+  % no footer: the bottom margin need not leave room for one
+  \geometry{bottom=0.6in}
+\fi
 
 % ---- Lists -------------------------------------------------------------
 \newcommand{\dmcbullet}{\textcolor{accent}{\rule[0.22em]{0.32em}{0.32em}}}
@@ -141,11 +145,13 @@
 % CV-only text inside shared content files: \cvonly{...}; cv.tex sets \cvtrue
 \newif\ifcv
 \newcommand{\cvonly}[1]{\ifcv#1\fi}
+% Run-in label at the start of a bullet ("Scientific perspective:")
+\newcommand{\runin}[1]{{\bfseries #1}}
 % Italic secondary line under an item (thesis title, award note)
 \newcommand{\subline}[1]{\\{\color{iron}\itshape #1}}
 
 \newcommand{\doctitle}[1]{%
-  \par\vspace{10pt}{\headfont\fontsize{14}{17}\selectfont\color{accent}#1\par}\vspace{4pt}}
+  \par\vspace{6pt}{\headfont\fontsize{14}{17}\selectfont\color{accent}#1\par}\vspace{2pt}}
 
 % Two-column bullet list (core competencies)
 \newenvironment{twocollist}

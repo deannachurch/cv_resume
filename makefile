@@ -28,7 +28,8 @@ board:  $(OUT)/$(PREFIX)BoardValueProposition.pdf
 $(OUT)/$(PREFIX)Resume.pdf: resume.tex $(SHARED) dmc_bibliography.bib
 	$(LATEXMK) -jobname=$(PREFIX)Resume $<
 
-$(OUT)/$(PREFIX)CV.pdf: cv.tex $(SHARED) dmc_bibliography.bib
+# biber runs must not overlap (shared temp cache): CV waits for the resume
+$(OUT)/$(PREFIX)CV.pdf: cv.tex $(SHARED) dmc_bibliography.bib | $(OUT)/$(PREFIX)Resume.pdf
 	$(LATEXMK) -jobname=$(PREFIX)CV $<
 
 $(OUT)/$(PREFIX)ExecutiveBio.pdf: bio.tex $(SHARED)

@@ -92,6 +92,23 @@ DOCS["Church_Deanna_CV"] = {
     ],
 }
 
+CONTACT = HEADER[2]
+
+DOCS["Church_Deanna_ExecutiveBio"] = {
+    "source": "DEANNA M. CHURCH PHD, EXECUTIVE BIOGRAPHY16.docx",
+    "skip": [r"^DEANNA M\. CHURCH, PhD$"],
+    "allowed_extra": [HEADER[0], CONTACT, "Executive Biography"],
+}
+
+DOCS["Church_Deanna_BoardValueProposition"] = {
+    "source": "DEANNA_M._CHURCH_PHD_BOARD_VALUE_PROPOSITION16_docx.docx",
+    # header block of the source (name, wrong phone, email, location, and a
+    # stray "D" from a Word frame) is replaced by the shared header
+    "skip": [r"^D$", r"^DEANNA M\. CHURCH, PHD$", r"^443-223-3700$",
+             r"^deanna\.church@gmail\.com$", r"^Boulder, Colorado, USA$"],
+    "allowed_extra": [HEADER[0], CONTACT],
+}
+
 BIB = os.path.join(os.path.dirname(__file__), "..", "dmc_bibliography.bib")
 
 # Local reordering tolerated (squashed chars, ~3 lines): pdftotext reads

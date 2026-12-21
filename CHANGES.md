@@ -37,3 +37,22 @@ reformatted in Hagins style). All other differences are as for the resume.
 | Presentations | 6 talks | Plus 4 from old CV, in date order: Biological Data Sciences (2014), Sequencing Finishing and Analysis in the Future (2013), BIO-IT APAC (2011), Finishing in the Future (2008). Titles in Title Case; old-CV locations dropped to match Hagins lines |
 | Teaching | — | New section, 8 entries from old CV as "Course — what (years)." |
 | Peer Review | — | New section, old-CV sentence |
+
+## Executive biography
+
+| Change | Source | PDF |
+|---|---|---|
+| Title | (none; name only) | "Executive Biography" under the header (approved) |
+| Header | Name only | Name + shared contact line |
+| Journal names | Plain | Italic (*Science*, *Nature*, *Genes*, *BMC Genomics*) |
+| Margins | — | Bio only: 0.5 in top/bottom, 0.7 in sides, 4 pt between paragraphs, to fit one page at 10.5 pt |
+
+## Board value proposition
+
+| Change | Source | PDF |
+|---|---|---|
+| Header | Name, **443-223-3700**, email, "Boulder, Colorado, USA" | Name + shared contact line with (301) 233-2991 (approved) |
+| Footer | — | "Deanna M. Church — p. X of Y" (4 pages, so treated as multi-page) |
+| Advisory list | "Human Pangenome Reference Consortium   Scientific Advisory Board" (separator lost) | "… — Scientific Advisory Board" (approved) |
+| Run-in labels | Plain ("Genomics and Functional Genomics:") | Semibold |
+| Section headings | Capitals | Spaced capitals; subsections as in source (bold) |

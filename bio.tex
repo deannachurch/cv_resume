@@ -1,0 +1,13 @@
+% Executive biography (1 page). Build: make bio
+\documentclass{article}
+\usepackage{dmcexec}
+% one page: slightly smaller margins than the multi-page documents
+\geometry{top=0.5in,bottom=0.5in,left=0.7in,right=0.7in}
+\AtBeginDocument{\setlength{\parskip}{4pt}}
+\hypersetup{pdftitle={Deanna M. Church, PhD: Executive Biography}}
+
+\begin{document}
+\makeheader
+\doctitle{Executive Biography}
+\input{content/bio}
+\end{document}
