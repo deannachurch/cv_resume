@@ -1,6 +1,9 @@
 # Executive job materials. `make` builds all four PDFs into build/.
 # `make check` runs the verification tests (needs the cvbuild conda env).
 
+# build the documents in parallel (each has its own jobname/output files)
+MAKEFLAGS += -j4
+
 OUT     := build
 PREFIX  := Church_Deanna_
 LATEXMK := latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=$(OUT)

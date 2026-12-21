@@ -49,9 +49,17 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 - [x] Page images reviewed; fixes: orphans, stranded headings, org|location
       line (reading order), 13.5pt leading, tighter list spacing
 - [x] CHANGES.md started
-- [ ] User decision: pub titles sentence case (.bib) vs Title Case (Hagins)
+- [x] Pub titles: sentence case from .bib (approved)
 
 ## Phase 3: full CV
+- [x] cv.tex; \cvonly{} in shared content; teaching, peer review, publications
+- [x] dmcbib full mode: reverse-numbered articles, preprints, bold name,
+      >15 authors -> first 10 + "…, Church DM, et al."
+- [x] compare_text: CV text vs source + approved additions; all 80 .bib
+      titles present; articles numbered 75..1
+- [x] make check passes (CV 11 pp); page images reviewed
+- [ ] User: bib data issues (lowercase "a" initials x7; "Church, M" in
+      Altshuler2009-ph; Riggs2012 number field "November")
 ## Phase 4: bio + board VP
 ## Phase 5: verification, CHANGES.md, style rules in CLAUDE.md
 

@@ -1,28 +1,35 @@
 % dmcbib.sty: publications from dmc_bibliography.bib
 % Options:
-%   selected   resume format: only keywords={resume}, "Title — Journal (Year)."
-%              (use \selectedpubs)
+%   selected  resume: \selectedpubs prints keywords={resume} entries as
+%             "Title — Journal (Year)." with journal names spelled out
+%   full      CV: \allpubs prints Articles (numbered, newest = highest) and
+%             Preprints. Authors as "Church DM"; Church D* in bold; lists of
+%             more than 15 authors show the first 10, then "…, Church DM".
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{dmcbib}[2026/12/21 publications for executive materials]
 \newif\ifdmc@selected
+\newif\ifdmc@full
+\newif\ifdmc@me  % top level: conditionals inside skipped blocks must be known
 \DeclareOption{selected}{\dmc@selectedtrue}
+\DeclareOption{full}{\dmc@fulltrue}
 \ProcessOptions\relax
 
-\RequirePackage[backend=biber,style=numeric,sorting=ydnt,
-  maxbibnames=99,giveninits=true,uniquename=false]{biblatex}
+\RequirePackage[backend=biber,style=numeric,sorting=ydnt,defernumbers=true,
+  maxbibnames=999,giveninits=true,uniquename=false,uniquelist=false]{biblatex}
 \addbibresource{dmc_bibliography.bib}
 \setlength{\bibitemsep}{0pt}
 \setlength{\bibparsep}{0pt}
 
-% Full journal names for display (the .bib keeps Paperpile abbreviations)
-\DeclareSourcemap{\maps[datatype=bibtex]{
-  \map{\step[fieldsource=journal,match=\regexp{\ANat\.\sCommun\.\Z},replace={Nature Communications}]}
-  \map{\step[fieldsource=journal,match=\regexp{\AGenome\sRes\.\Z},replace={Genome Research}]}
-  \map{\step[fieldsource=journal,match=\regexp{\APLoS\sBiol\.\Z},replace={PLoS Biology}]}
-}}
-
-% ---- Selected (resume): Title — Journal (Year). --------------------------
+% =========================================================================
+% Selected (resume): Title — Journal (Year).
+% =========================================================================
 \ifdmc@selected
+  % Full journal names to match the Hagins text (the .bib keeps abbreviations)
+  \DeclareSourcemap{\maps[datatype=bibtex]{
+    \map{\step[fieldsource=journal,match=\regexp{\ANat\.\sCommun\.\Z},replace={Nature Communications}]}
+    \map{\step[fieldsource=journal,match=\regexp{\AGenome\sRes\.\Z},replace={Genome Research}]}
+    \map{\step[fieldsource=journal,match=\regexp{\APLoS\sBiol\.\Z},replace={PLoS Biology}]}
+  }}
   \defbibenvironment{selected}{\begin{itemize}}{\end{itemize}}{\item}
   \DeclareFieldFormat*{title}{#1}
   \DeclareFieldFormat*{journaltitle}{#1}
@@ -32,6 +39,87 @@
   \newcommand{\selectedpubs}{%
     \nocite{*}%
     \printbibliography[keyword=resume,env=selected,heading=none]}
+\fi
+
+% =========================================================================
+% Full (CV)
+% =========================================================================
+\ifdmc@full
+  % ---- Names: "Church DM", me in bold, long lists shortened ---------------
+  \renewcommand*{\bibinitperiod}{}
+  \renewcommand*{\bibinitdelim}{}
+  \renewcommand*{\bibinithyphendelim}{-}
+  \def\dmc@first#1#2\relax{#1}
+  \newcommand{\dmc@checkme}{%
+    \dmc@mefalse
+    \ifdefstring{\namepartfamily}{Church}{%
+      \ifdefvoid{\namepartgiven}{}{%
+        \edef\dmc@g{\expandafter\dmc@first\namepartgiven\relax}%
+        \ifdefstring{\dmc@g}{D}{\dmc@metrue}{}}}{}}
+  \newcommand{\dmc@name}{%
+    \namepartfamily\ifdefvoid{\namepartgiveni}{}{\nobreakspace\namepartgiveni}}
+  \newcommand{\dmc@printname}{%
+    \ifdmc@me\textbf{\dmc@name}\else\dmc@name\fi}
+  \DeclareNameFormat{dmcauthor}{%
+    \dmc@checkme
+    \ifnum\value{listtotal}>15
+      \ifnum\value{listcount}<11
+        \ifnum\value{listcount}>1 \addcomma\space\fi
+        \dmc@printname
+      \else
+        \ifdmc@me
+          \addcomma\space\ldots\addcomma\space\dmc@printname
+        \fi
+      \fi
+      \ifnum\value{listcount}=\value{listtotal}
+        \ifdmc@me\else\addcomma\space et~al.\fi
+      \fi
+    \else
+      \ifnum\value{listcount}>1 \addcomma\space\fi
+      \dmc@printname
+    \fi}
+  \DeclareNameAlias{author}{dmcauthor}
+
+  % ---- Entry: Authors. Title. Journal. Year;Vol(No):Pages. ----------------
+  \DeclareFieldFormat*{title}{#1}
+  \DeclareFieldFormat*{journaltitle}{\mkbibemph{#1}}
+  \DeclareFieldFormat*{pages}{#1}
+  \DeclareFieldFormat*{number}{\mkbibparens{#1}}
+  \newbibmacro{dmc:entry}{%
+    \printnames{author}\addperiod\space
+    \printfield{title}\addperiod\space
+    \printfield{journaltitle}\addperiod\space
+    \printfield{year}%
+    \iffieldundef{volume}{}{\addsemicolon\printfield{volume}}%
+    \printfield{number}%
+    \iffieldundef{pages}{}{%
+      \iffieldundef{volume}{\addcolon\space}{\addcolon}\printfield{pages}}%
+    \adddot}
+  \DeclareBibliographyDriver{article}{\usebibmacro{dmc:entry}}
+  \DeclareBibliographyDriver{unpublished}{\usebibmacro{dmc:entry}}
+
+  % ---- Reverse numbering for articles (newest = highest) -------------------
+  \AtDataInput[article]{\csnumgdef{dmc@narticles}{\csuse{dmc@narticles}+1}}
+  \DeclareFieldFormat{labelnumber}{%
+    \ifcsundef{dmc@narticles}{#1}{\number\numexpr\csuse{dmc@narticles}+1-#1\relax}}
+  \DeclareFieldFormat{labelnumberwidth}{#1.}
+  \defbibenvironment{numbered}
+    {\list{\printtext[labelnumberwidth]{\printfield{labelnumber}}}
+      {\setlength{\labelwidth}{2em}\setlength{\leftmargin}{2.6em}%
+       \setlength{\labelsep}{0.6em}\setlength{\itemsep}{4pt}%
+       \setlength{\parsep}{0pt}\setlength{\topsep}{2pt}%
+       \renewcommand*{\makelabel}[1]{\hss\color{iron}##1}}}
+    {\endlist}
+    {\item}
+  \defbibenvironment{bulleted}
+    {\begin{itemize}\setlength{\itemsep}{4pt}}{\end{itemize}}{\item}
+
+  \newcommand{\allpubs}{%
+    \nocite{*}%
+    \subsection{Articles}
+    \printbibliography[type=article,env=numbered,heading=none]
+    \subsection{Preprints}
+    \printbibliography[type=unpublished,env=bulleted,heading=none]}
 \fi
 
 \endinput

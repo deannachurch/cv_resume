@@ -134,6 +134,16 @@
       {\itshape #3}\dmcsep #4%
     \fi}\par\nopagebreak}
 
+\titleformat{\subsection}
+  {\headfont\fontsize{11}{14}\selectfont\color{charcoal}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+% CV-only text inside shared content files: \cvonly{...}; cv.tex sets \cvtrue
+\newif\ifcv
+\newcommand{\cvonly}[1]{\ifcv#1\fi}
+% Italic secondary line under an item (thesis title, award note)
+\newcommand{\subline}[1]{\\{\color{iron}\itshape #1}}
+
 \newcommand{\doctitle}[1]{%
   \par\vspace{10pt}{\headfont\fontsize{14}{17}\selectfont\color{accent}#1\par}\vspace{4pt}}
 
