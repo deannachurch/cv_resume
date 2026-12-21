@@ -30,9 +30,13 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
 - [x] Fix ../CLAUDE.md (references/, privacy)
 
 ## Phase 1: style + mockups (STOP for choice)
-- [ ] style/dmcexec.sty: fonts, colors, page, header, headings, entries
-- [ ] Mockups of resume p.1: (a) classic (b) modern (c) margin-label
-- [ ] Amethyst vs Aubergine shown
+- [x] style/dmcexec.sty: fonts, colors, page, header, headings, entries
+- [x] Mockups of resume p.1: (a) classic (b) modern (c) margin-label
+- [x] Amethyst vs Aubergine shown (build/mockups/ALL_MOCKUPS_page1.pdf)
+- [ ] BLOCKER: Hagins docs are US Legal (8.5x14, 0.33in margins, 11pt Times).
+      Full resume text = ~5.5 letter pp at 10.5pt; 3-page cap unreachable
+      without trimming. User to decide.
+- [ ] User picks variant + accent
 
 ## Phase 2: resume
 - [ ] content/ from Hagins resume; resume.tex
