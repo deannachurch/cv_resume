@@ -34,8 +34,10 @@ $(OUT)/$(PREFIX)BoardValueProposition.pdf: board.tex $(SHARED)
 	$(LATEXMK) -jobname=$(PREFIX)BoardValueProposition $<
 
 # Style mockups (phase 1 only)
-mockups:
-	for f in mockups/*.tex; do $(LATEXMK) -outdir=$(OUT)/mockups $$f; done
+MOCKUPS := $(patsubst mockups/%.tex,$(OUT)/mockups/%.pdf,$(wildcard mockups/*.tex))
+mockups: $(MOCKUPS)
+$(OUT)/mockups/%.pdf: mockups/%.tex $(SHARED)
+	latexmk -lualatex -interaction=nonstopmode -halt-on-error -g -outdir=$(OUT)/mockups $< > /dev/null
 
 check: all
 	conda run -n cvbuild bash tools/check.sh $(OUT)
