@@ -146,7 +146,9 @@ def bib_entries():
     out = []
     for m in re.finditer(r'^@(\w+)\{.*?^\}', text, re.S | re.M):
         t = re.search(r'^\s*title\s*=\s*"(.*?)",\s*$', m.group(0), re.S | re.M)
-        out.append((m.group(1).lower(), t.group(1) if t else ""))
+        title = t.group(1) if t else ""
+        title = re.sub(r"\\[a-zA-Z]+", "", title)  # drop TeX commands (\textit)
+        out.append((m.group(1).lower(), title))
     return out
 
 
