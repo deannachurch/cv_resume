@@ -71,8 +71,8 @@ board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
       (mutation-tested)
 - [x] CLAUDE.md (repo) with style/wording/markup rules; pointer in ../CLAUDE.md
 - [x] README final; CHANGES.md complete
-- [ ] User: .bib title/name glitches (see review)
-- [ ] User: push branch / merge to main
+- [x] .bib title/name glitches fixed (incl. Taylor, confirmed by user)
+- [x] Merged to main (fast-forward) and pushed to GitHub, 2026-12-21
 
 ## Review (2026-12-21)
 - Resume 5 pp, CV 11 pp, bio 1 p, board VP 4 pp; US Letter, 10.5/13.5 pt.
