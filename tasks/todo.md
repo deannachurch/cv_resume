@@ -1,0 +1,49 @@
+# Executive materials (branch deanna-claude/exec-materials)
+
+Four PDFs from one style: resume (≤3 pp), full CV, executive bio (1 p),
+board value proposition (≤5 pp). Source wording: `../Hagins_updates/*.docx`
+(final; only approved changes, logged in `CHANGES.md`).
+
+## Decisions
+- Ridgeline fonts/colors, no logos: Archivo headings, Public Sans body,
+  Charcoal text, Iron secondary, Ash rules, one accent (Amethyst or Aubergine)
+- Name "Deanna M. Church, PhD" everywhere; quiet contact line on all docs;
+  tagline on resume + CV only; titles on bio and board VP only
+- Footer on resume/CV: "Deanna M. Church — p. X of Y"; none on 1-pagers
+- Phone (301) 233-2991; LinkedIn shown as linkedin.com/in/deanna-church
+- En dashes in dates, restored "—" separators, styled (not typed) caps
+- "Human Frontier Science Program" everywhere (approved wording change)
+- Board VP advisory list kept as-is (subset of resume list)
+- Resume pubs: `keywords={resume}`, "Title — Journal (Year)"
+- CV pubs: full authors (≤15, else first 10 + … + bold me), newest first,
+  reverse-numbered, Articles / Preprints
+- CV = Hagins resume + old CV extras (4 talks, teaching, peer review,
+  Mt. Sinai postdoc, UVA degree, thesis titles, award notes) in Hagins style
+- .bib in repo is master from now on; PDFs only (no Word)
+
+## Phase 0: setup
+- [x] Branch, archive Friggeri files, drop _works.bib
+- [x] Bib: strip Paperpile keywords, tag 4 resume papers
+- [x] Fonts in fonts/ (static Archivo, Public Sans, OFL)
+- [x] makefile, tools/check.sh, facts.tex, README, .gitignore
+- [x] conda env cvbuild (poppler)
+- [x] Fix ../CLAUDE.md (references/, privacy)
+
+## Phase 1: style + mockups (STOP for choice)
+- [ ] style/dmcexec.sty: fonts, colors, page, header, headings, entries
+- [ ] Mockups of resume p.1: (a) classic (b) modern (c) margin-label
+- [ ] Amethyst vs Aubergine shown
+
+## Phase 2: resume
+- [ ] content/ from Hagins resume; resume.tex
+- [ ] tools/compare_text.py (PDF text vs source)
+- [ ] make check passes; review page images
+
+## Phase 3: full CV
+## Phase 4: bio + board VP
+## Phase 5: verification, CHANGES.md, style rules in CLAUDE.md
+
+## Tests
+- Unit: page limits, fonts embedded, no overfull boxes (tools/check.sh)
+- Integration: extracted text matches source modulo approved changes
+- E2E: fresh clone → `make distclean all check`; review page PNGs

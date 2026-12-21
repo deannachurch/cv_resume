@@ -1,0 +1,47 @@
+# Executive job materials. `make` builds all four PDFs into build/.
+# `make check` runs the verification tests (needs the cvbuild conda env).
+
+OUT     := build
+PREFIX  := Church_Deanna_
+LATEXMK := latexmk -lualatex -interaction=nonstopmode -halt-on-error -outdir=$(OUT)
+export TEXINPUTS := ./style//:
+
+# source .tex -> output name
+DOCS := resume:Resume cv:CV bio:ExecutiveBio board:BoardValueProposition
+PDFS := $(foreach d,$(DOCS),$(OUT)/$(PREFIX)$(word 2,$(subst :, ,$(d))).pdf)
+
+SHARED := facts.tex $(wildcard style/*) $(wildcard content/*.tex)
+
+.PHONY: all resume cv bio board check clean distclean mockups
+
+all: $(PDFS)
+
+resume: $(OUT)/$(PREFIX)Resume.pdf
+cv:     $(OUT)/$(PREFIX)CV.pdf
+bio:    $(OUT)/$(PREFIX)ExecutiveBio.pdf
+board:  $(OUT)/$(PREFIX)BoardValueProposition.pdf
+
+$(OUT)/$(PREFIX)Resume.pdf: resume.tex $(SHARED) dmc_bibliography.bib
+	$(LATEXMK) -jobname=$(PREFIX)Resume $<
+
+$(OUT)/$(PREFIX)CV.pdf: cv.tex $(SHARED) dmc_bibliography.bib
+	$(LATEXMK) -jobname=$(PREFIX)CV $<
+
+$(OUT)/$(PREFIX)ExecutiveBio.pdf: bio.tex $(SHARED)
+	$(LATEXMK) -jobname=$(PREFIX)ExecutiveBio $<
+
+$(OUT)/$(PREFIX)BoardValueProposition.pdf: board.tex $(SHARED)
+	$(LATEXMK) -jobname=$(PREFIX)BoardValueProposition $<
+
+# Style mockups (phase 1 only)
+mockups:
+	for f in mockups/*.tex; do $(LATEXMK) -outdir=$(OUT)/mockups $$f; done
+
+check: all
+	conda run -n cvbuild bash tools/check.sh $(OUT)
+
+clean:
+	find $(OUT) -maxdepth 1 -type f ! -name '*.pdf' -delete
+
+distclean:
+	rm -rf $(OUT)

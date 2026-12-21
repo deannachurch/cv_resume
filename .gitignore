@@ -1,4 +1,6 @@
-# LaTeX build intermediates (PDFs are kept)
+# LaTeX build output (final PDFs in build/ are committed; see README)
+build/*
+!build/Church_Deanna_*.pdf
 *.aux
 *.bbl
 *.bcf
